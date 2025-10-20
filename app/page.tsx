@@ -80,7 +80,7 @@ export default function Page() {
 
   return (
     <>
-      <main className="min-h-[100dvh] text-white">
+      <main className="min-h-[100dvh] text-gray-900 bg-white">
         <SiteHeader />
         <Hero />
         <Features />

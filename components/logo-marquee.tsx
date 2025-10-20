@@ -8,15 +8,37 @@ export function LogoMarquee() {
   const [pausedRow, setPausedRow] = useState<string | null>(null)
 
   const logos = [
-    { name: "EXPEDIA", image: "/icons/Victorinox.png" },
-    { name: "BOOKING.COM", image: "/icons/Trumpp.png" },
-    { name: "TRAV AROUND", image: "/icons/Poedagarr.png" },
-    { name: "AIRBNB", image: "/icons/Supp.png" },
-    { name: "TRIPADVISOR", image: "/icons/SHKUP.png" },
-    { name: "MAKEMYTRIP", image: "/icons/Persona.png" },
-    { name: "GOIBIBO", image: "/icons/HFFB.png" },
-    { name: "YATRA", image: "/icons/Palladio.png" },
+    {
+      name: "Paris, France",
+      image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+      name: "Bali, Indonesia",
+      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+      name: "Dubai, UAE",
+      image: "https://images.unsplash.com/photo-1504274066651-8d31a536b11a?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+      name: "Maldives",
+      image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=80",
+    },
+ 
+    {
+      name: "New York, USA",
+      image: "https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+      name: "Santorini, Greece",
+      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    },
+    {
+      name: "Kerala, India",
+      image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
+    },
   ]
+  
 
   const secondRowLogos = [
     { name: "KAYAK", image: "/icons/Kami.png" },
@@ -35,7 +57,7 @@ export function LogoMarquee() {
       onMouseEnter={() => setPausedRow(rowId)}
       onMouseLeave={() => setPausedRow(null)}
     >
-      <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl bg-black/40 border border-white/20 backdrop-blur-xl flex items-center justify-center overflow-hidden">
+      <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl bg-white border border-gray-200 shadow-lg flex items-center justify-center overflow-hidden">
         <div className="relative w-full h-full">
           <Image
             src={logo.image || "/placeholder.svg"}
@@ -50,18 +72,18 @@ export function LogoMarquee() {
   )
 
   return (
-    <section className="text-white py-16 sm:py-20 overflow-hidden">
+    <section className="text-gray-900 py-16 sm:py-20 overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="flex flex-col items-center justify-between mb-12 sm:flex-row sm:items-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl text-center sm:text-left">
-            Meet our <span className="text-lime-300">travel</span>
+          <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl text-center sm:text-left">
+            Meet our <span className="text-lime-600">travel</span>
             <br />
             partners
           </h2>
           <Button
             variant="outline"
-            className="mt-4 sm:mt-0 liquid-glass hover:liquid-glass-enhanced text-white border-white/20 bg-transparent"
+            className="mt-4 sm:mt-0 bg-white border-gray-200 text-gray-900 hover:bg-gray-50"
           >
             Learn More
           </Button>
@@ -85,7 +107,7 @@ export function LogoMarquee() {
           </div>
 
           {/* Second Row - Scrolling Left */}
-          <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          {/* <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
             <div
               className={`flex animate-scroll-left whitespace-nowrap`}
               style={{
@@ -97,7 +119,7 @@ export function LogoMarquee() {
                 <LogoCard key={`second-${index}`} logo={logo} rowId="second" />
               ))}
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

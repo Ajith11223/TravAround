@@ -15,7 +15,7 @@ function FeatureItem({ text, muted = false }: Feature) {
   return (
     <li className="flex items-start gap-2">
       <CheckCircle2 className="mt-0.5 h-4 w-4" style={{ color: ACCENT }} />
-      <span className={`text-sm ${muted ? "text-neutral-300" : "text-neutral-100"}`}>{text}</span>
+      <span className={`text-sm ${muted ? "text-gray-500" : "text-gray-700"}`}>{text}</span>
     </li>
   )
 }
@@ -101,19 +101,19 @@ export function Pricing() {
   }, [])
 
   return (
-    <section id="pricing" className="text-white" itemScope itemType="https://schema.org/PriceSpecification">
+    <section id="pricing" className="text-gray-900" itemScope itemType="https://schema.org/PriceSpecification">
       <div className="container mx-auto px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <div
-            className="mx-auto mb-4 inline-flex items-center rounded-full px-3 py-1 text-xs font-medium text-white"
-            style={{ backgroundColor: "rgba(0, 0, 0, 0.6)", border: `1px solid ${ACCENT}` }}
+            className="mx-auto mb-4 inline-flex items-center rounded-full px-3 py-1 text-xs font-medium text-gray-900"
+            style={{ backgroundColor: "rgba(255, 255, 255, 0.9)", border: `1px solid ${ACCENT}` }}
           >
             Our Travel Packages
           </div>
           <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl" itemProp="name">
             Travel Packages.
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-neutral-300" itemProp="description">
+          <p className="mx-auto mt-2 max-w-xl text-sm text-gray-600" itemProp="description">
             No hidden fees. Just world-class travel experiences that fit your budget.
           </p>
           <div className="mt-6">
@@ -132,33 +132,31 @@ export function Pricing() {
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {/* Budget */}
           <Card
-            className="relative overflow-hidden rounded-2xl liquid-glass shadow-[0_12px_40px_rgba(0,0,0,0.3)] transition-all duration-300"
+            className="relative overflow-hidden rounded-2xl bg-white border border-gray-200 shadow-lg transition-all duration-300"
             itemScope
             itemType="https://schema.org/Offer"
           >
             <div
-              className="absolute right-4 top-11 rounded-full px-2 py-0.5 text-[10px]"
-              style={{ backgroundColor: "#1f1f1f", color: "#d4d4d4" }}
+              className="absolute right-4 top-11 rounded-full px-2 py-0.5 text-[10px] bg-gray-100 text-gray-700"
             >
               {PRICES[currency].save}
             </div>
             <CardHeader className="space-y-3 pb-4">
-              <div className="text-sm font-semibold text-neutral-100" itemProp="name">
+              <div className="text-sm font-semibold text-gray-900" itemProp="name">
                 Budget
               </div>
-              <div className="flex items-end gap-2 text-white">
+              <div className="flex items-end gap-2 text-gray-900">
                 <div className="text-xl font-bold tracking-tight" itemProp="price">
                   {PRICES[currency].budget}
                 </div>
-                <span className="pb-0.5 text-[11px] text-neutral-300">per person</span>
+                <span className="pb-0.5 text-[11px] text-gray-600">per person</span>
                 <meta itemProp="priceCurrency" content={currency} />
               </div>
               <Button
                 type="button"
                 onClick={() => setOpenPlan("Budget")}
                 onTouchStart={() => setOpenPlan("Budget")}
-                className="w-full rounded-full px-4 py-2 text-sm font-medium transition-colors"
-                style={{ backgroundColor: "#0a0a0a", color: "#ffffff", border: "1px solid #333" }}
+                className="w-full rounded-full px-4 py-2 text-sm font-medium transition-colors bg-gray-900 text-white hover:bg-gray-800"
               >
                 View Package
               </Button>
@@ -182,27 +180,26 @@ export function Pricing() {
 
           {/* Premium */}
           <Card
-            className="relative overflow-hidden rounded-2xl liquid-glass shadow-[0_12px_40px_rgba(0,0,0,0.3)] transition-all duration-300"
+            className="relative overflow-hidden rounded-2xl bg-white border border-gray-200 shadow-lg transition-all duration-300"
             itemScope
             itemType="https://schema.org/Offer"
           >
             <CardHeader className="space-y-3 pb-4">
-              <div className="text-sm font-semibold text-neutral-100" itemProp="name">
+              <div className="text-sm font-semibold text-gray-900" itemProp="name">
                 Premium
               </div>
-              <div className="flex items-end gap-2 text-white">
+              <div className="flex items-end gap-2 text-gray-900">
                 <div className="text-xl font-bold tracking-tight" itemProp="price">
                   {PRICES[currency].premium}
                 </div>
-                <span className="pb-0.5 text-[11px] text-neutral-300">per person</span>
+                <span className="pb-0.5 text-[11px] text-gray-600">per person</span>
                 <meta itemProp="priceCurrency" content={currency} />
               </div>
               <Button
                 type="button"
                 onClick={() => setOpenPlan("Premium")}
                 onTouchStart={() => setOpenPlan("Premium")}
-                className="w-full rounded-full px-4 py-2 text-sm font-medium transition-colors"
-                style={{ backgroundColor: "#0a0a0a", color: "#ffffff", border: "1px solid #333" }}
+                className="w-full rounded-full px-4 py-2 text-sm font-medium transition-colors bg-gray-900 text-white hover:bg-gray-800"
               >
                 View Package
               </Button>
@@ -226,27 +223,26 @@ export function Pricing() {
 
           {/* Luxury */}
           <Card
-            className=" Liqid-glass-enhanced shadow-[0_16px_50px_rgba(0,0,0,0.4)] transition-all duration-300"
+            className="relative overflow-hidden rounded-2xl bg-white border border-gray-200 shadow-lg transition-all duration-300"
             itemScope
             itemType="https://schema.org/Offer"
           >
             <CardHeader className="relative space-y-3 pb-4">
-              <div className="text-sm font-semibold text-neutral-100" itemProp="name">
+              <div className="text-sm font-semibold text-gray-900" itemProp="name">
                 Luxury
               </div>
-              <div className="flex items-end gap-2 text-white">
+              <div className="flex items-end gap-2 text-gray-900">
                 <div className="text-xl font-bold tracking-tight" itemProp="price">
                   {PRICES[currency].luxury}
                 </div>
-                <span className="pb-0.5 text-[11px] text-neutral-300">per person</span>
+                <span className="pb-0.5 text-[11px] text-gray-600">per person</span>
                 <meta itemProp="priceCurrency" content={currency} />
               </div>
               <Button
                 type="button"
                 onClick={() => setOpenPlan("Luxury")}
                 onTouchStart={() => setOpenPlan("Luxury")}
-                className="w-full rounded-full px-4 py-2 text-sm font-medium transition-colors"
-                style={{ backgroundColor: "#0a0a0a", color: "#ffffff", border: "1px solid #333" }}
+                className="w-full rounded-full px-4 py-2 text-sm font-medium transition-colors bg-gray-900 text-white hover:bg-gray-800"
               >
                 View Package
               </Button>
@@ -263,7 +259,7 @@ export function Pricing() {
                 ].map((f, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4" style={{ color: ACCENT }} />
-                    <span className="text-sm text-neutral-100">{f}</span>
+                    <span className="text-sm text-gray-700">{f}</span>
                   </li>
                 ))}
               </ul>

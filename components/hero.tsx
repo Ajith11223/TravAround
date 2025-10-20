@@ -11,24 +11,70 @@ export function Hero() {
     </Button>
   )
 
+  const travelData = [
+    {
+      title: "Adventure Awaits",
+      sub: "Explore mountains, forests, and wild trails around the world.",
+      tone: "adventure",
+      gradient: "from-[#0b0b0b] via-[#0f172a] to-[#020617]",
+      videoSrc:
+        "https://media.istockphoto.com/id/1290943171/video/aerial-view-of-nice-day-young-couple-in-love-kayaking-on-sea-together-on-a-tropical-climate.mp4?s=mp4-640x640-is&k=20&c=m42IYhM7EFyxO20RsW1ty4QaJBS3nLxtAl_LF1jeW4M=", // Mountain adventure
+    },
+    {
+      title: "Quick Getaways",
+      sub: "Plan your next trip in minutes and fly away within days.",
+      tone: "speed",
+      gradient: "from-[#0b1a0b] via-[#052e16] to-[#022c22]",
+      videoSrc:
+        "https://media.istockphoto.com/id/1449392231/video/sea-of-sporty.mp4?s=mp4-640x640-is&k=20&c=b3Cq0rkSB_vDrxXIcA-zGXIKDIoJWOgb-779Q6CBJV4=", // Airplane takeoff fast travel
+    },
+    {
+      title: "Share the Journey",
+      sub: "Capture every beautiful moment for Instagram and TikTok.",
+      tone: "social",
+      gradient: "from-[#001028] via-[#0b355e] to-[#052e5e]",
+      videoSrc:
+        "https://media.istockphoto.com/id/2084804814/video/a-woman-in-a-yellow-dress-admires-capri-scenic-faraglioni-from-a-cliffside-viewpoint.mp4?s=mp4-640x640-is&k=20&c=9YOZsjnWazoBElkTAXTwk2wTczC0P2uyaUpVvAIDeK8=", // Friends taking photos
+    },
+    {
+      title: "Hidden Gems",
+      sub: "Discover offbeat places and unique local experiences.",
+      tone: "unique",
+      gradient: "from-[#0b0b0b] via-[#1f2937] to-[#0b1220]",
+      videoSrc:
+        "https://media.istockphoto.com/id/1976735092/video/ascending-together-couple-conquers-mountain-heights-at-sunset.mp4?s=mp4-640x640-is&k=20&c=HNyau2n-zGd3Ggvn445A611qfDgAXf4zj4G_QM7lh2A=", // Local village, nature
+    },
+    {
+      title: "Luxury Escapes",
+      sub: "Indulge in 5-star stays, fine dining, and ultimate comfort.",
+      tone: "luxury",
+      gradient: "from-[#0b0b0b] via-[#111827] to-[#052e16]",
+      videoSrc:
+        "https://media.istockphoto.com/id/1141389595/video/person-paddling-in-a-tandem-sea-kayak-on-a-sunny-day.mp4?s=mp4-640x640-is&k=20&c=n4Peyl0ghmU4EHd8qHSFJl0kIgZWl3YG04bjIPGzjp0=", // Luxury resort & ocean view
+    },
+  ]
+  
+  
+  
+
   return (
     <section className="relative isolate overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center justify-center py-14 sm:py-20">
           <div className="mb-5 flex items-center gap-2">
             <Image src="/icons/skitbit-white.svg" alt="Trav Around logo" width={32} height={32} className="h-8 w-8" />
-            <p className="text-sm uppercase tracking-[0.25em] text-lime-300/80">trav around</p>
+            <p className="text-sm uppercase tracking-[0.25em] text-lime-600">trav around</p>
           </div>
           <h1 className="mt-3 text-center text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
-            <span className="block">UNFORGETTABLE</span>
-            <span className="block text-lime-300 drop-shadow-[0_0_20px_rgba(132,204,22,0.35)]">TRAVEL</span>
-            <span className="block">EXPERIENCES</span>
+            <span className="block text-gray-900">UNFORGETTABLE</span>
+            <span className="block text-lime-600 drop-shadow-[0_0_20px_rgba(132,204,22,0.35)]">TRAVEL</span>
+            <span className="block text-gray-900">EXPERIENCES</span>
           </h1>
           <div className="mt-6">{buttonNew}</div>
 
           {/* Phone grid mimic */}
           <div className="mt-10 grid w-full gap-4 grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
-            {phoneData.map((p, i) => {
+            {travelData.map((p, i) => {
               const visibility = i <= 2 ? "block" : i === 3 ? "hidden md:block" : i === 4 ? "hidden xl:block" : "hidden"
 
               return (
@@ -58,8 +104,8 @@ function PhoneCard({
   videoSrc?: string
 }) {
   return (
-    <div className="relative rounded-[28px] glass-border bg-neutral-900 p-2">
-      <div className="relative aspect-[9/19] w-full overflow-hidden rounded-2xl bg-black">
+    <div className="relative rounded-[28px] border border-gray-200 bg-gray-50 p-2 shadow-lg">
+      <div className="relative aspect-[9/19] w-full overflow-hidden rounded-2xl bg-gray-900">
         <LazyVideo
           src={
             videoSrc ??
@@ -78,7 +124,7 @@ function PhoneCard({
           <div className="space-y-1 px-1">
             <div className="text-3xl font-bold leading-snug text-white/90">{title}</div>
             <p className="text-xs text-white/70">{sub}</p>
-            <div className="mt-3 inline-flex items-center rounded-full bg-black/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-lime-300">
+            <div className="mt-3 inline-flex items-center rounded-full bg-black/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-lime-400">
               {tone === "calm" ? "trav around" : tone}
             </div>
           </div>
@@ -88,39 +134,3 @@ function PhoneCard({
   )
 }
 
-const phoneData = [
-  {
-    title: "Adventure",
-    sub: "Discover breathtaking destinations.",
-    tone: "adventure",
-    gradient: "from-[#0b0b0b] via-[#0f172a] to-[#020617]",
-    videoSrc:
-      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/A%20new%20chapter%20in%20the%20story%20of%20success.__Introducing%20the%20new%20TAG%20Heuer%20Carrera%20Day-Date%20collection%2C%20reimagined%20with%20bold%20colors%2C%20refined%20finishes%2C%20and%20upgraded%20functionality%20to%20keep%20you%20focused%20on%20your%20goals.%20__Six%20-nDNoRQyFaZ8oaaoty4XaQz8W8E5bqA.mp4",
-  },
-  {
-    title: "Fast",
-    sub: "Book and travel in days, not weeks.",
-    tone: "speed",
-    gradient: "from-[#0b1a0b] via-[#052e16] to-[#022c22]",
-  },
-  {
-    title: "Social-Ready",
-    sub: "Perfect for sharing on IG, TikTok.",
-    tone: "social",
-    gradient: "from-[#001028] via-[#0b355e] to-[#052e5e]",
-    videoSrc:
-      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Timeline%201-Ku3Y2Hgaw8hCiFEFg1ELtYp631rSzR.webm",
-  },
-  {
-    title: "Unique",
-    sub: "Be the traveler with amazing stories.",
-    tone: "unique",
-    gradient: "from-[#0b0b0b] via-[#1f2937] to-[#0b1220]",
-  },
-  {
-    title: "Luxury",
-    sub: "Experience premium travel comfort.",
-    tone: "luxury",
-    gradient: "from-[#0b0b0b] via-[#111827] to-[#052e16]",
-  },
-]
